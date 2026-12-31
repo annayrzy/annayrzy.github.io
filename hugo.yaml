@@ -40,7 +40,7 @@ params:
   # If you want a portrait later, put a square photo in static/images/, give
   # its name here and remove the #. It shows as a circle at the top.
   # logo: "images/portrait.jpg"
-  favicon: "images/favicon.png"
+  #favicon: "images/favicon.png"
 
   # Link to your CV. Replace the file in Dropbox and the link keeps working. To
   # show the PDF on the CV page instead, add it as static/files/cv.pdf and write
