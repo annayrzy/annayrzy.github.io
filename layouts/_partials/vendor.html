@@ -1,0 +1,15 @@
+{{- /* Serves the theme's libraries from assets/vendor/ instead of a CDN, so the
+       site loads nothing from other companies. Each file is checked against the
+       hash the theme lists. */ -}}
+{{- $args := cond (reflect.IsMap .) . (dict "name" .) }}
+{{- $entry := index hugo.Data.beautifulhugo.vendor $args.name }}
+{{- $file := printf "vendor/%s" (path.Base $entry.url) }}
+{{- with resources.Get $file }}
+  {{- $r := . | fingerprint "sha384" }}
+  {{- if ne $r.Data.Integrity $entry.integrity }}{{ errorf "%s does not match the hash in the theme" $file }}{{ end }}
+  {{- if eq (path.Ext $file) ".css" }}
+<link rel="stylesheet" href="{{ $r.RelPermalink }}" integrity="{{ $r.Data.Integrity }}" crossorigin="anonymous">
+  {{- else }}
+<script src="{{ $r.RelPermalink }}" integrity="{{ $r.Data.Integrity }}" crossorigin="anonymous"></script>
+  {{- end }}
+{{- else }}{{ errorf "missing assets/%s" $file }}{{ end -}}

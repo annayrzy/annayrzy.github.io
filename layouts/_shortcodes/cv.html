@@ -1,0 +1,9 @@
+{{- $cv := site.Params.cv -}}
+{{- if or (hasPrefix $cv "https://") (hasPrefix $cv "http://") -}}
+<p>Please find my CV <a href="{{ $cv }}" target="_blank" rel="noopener">here</a>.</p>
+{{- else if fileExists (printf "static/%s" $cv) -}}
+<p>Please find my CV <a href="{{ $cv | relURL }}">here</a>.</p>
+<object class="cv" data="{{ $cv | relURL }}" type="application/pdf" aria-label="CV"></object>
+{{- else -}}
+<p>[Your CV will appear here once the PDF is added.]</p>
+{{- end -}}

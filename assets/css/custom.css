@@ -1,0 +1,65 @@
+/* Your own style changes go here. */
+
+/* ---- Font: Source Serif, used for everything ---- */
+@font-face {
+  font-family: 'Source Serif'; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url('../fonts/source-serif-latin.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Source Serif'; font-style: italic; font-weight: 200 900; font-display: swap;
+  src: url('../fonts/source-serif-latin-italic.woff2') format('woff2');
+}
+/* Polish, Czech and other accented letters */
+@font-face {
+  font-family: 'Source Serif Accents'; font-style: normal; font-weight: 200 900; font-display: swap;
+  src: url('../fonts/source-serif-latin-ext.woff2') format('woff2');
+}
+:root {
+  --bh-font-body: 'Source Serif', 'Source Serif Accents', Georgia, 'Times New Roman', serif;
+  --bh-font-heading: var(--bh-font-body);
+  --bh-text: #2b2b2b;
+  --bh-link: #1f4e79;
+  --bh-accent: #163a5a;
+}
+
+/* ---- Text sizes ---- */
+body { font-size: 16px; }
+p { line-height: 1.6; }
+.blog-post { max-width: 720px; margin: 0 auto; }
+.blog-post h2 { font-size: 20px; font-weight: 600; margin: 32px 0 14px; padding-bottom: 6px; border-bottom: 1px solid var(--bh-border); }
+.blog-post h3 { font-size: 16px; font-weight: 600; line-height: 1.45; }
+.blog-post strong { font-weight: 600; }
+
+/* ---- Top bar ---- */
+.navbar-custom .navbar-brand { font-size: 17px; font-weight: 600; }
+.navbar-custom .nav-link { font-size: 15px; font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+/* ---- Papers ---- */
+.paper { margin-bottom: 22px; }
+.paper h3 { margin: 0 0 3px; }
+.paper-info { margin: 0 0 3px; font-size: 15px; }
+.paper summary { cursor: pointer; font-size: 14px; color: var(--bh-muted); padding: 2px 0; }
+.paper details p { font-size: 15px; padding: 4px 0 4px 16px; }
+.cv { width: 100%; height: 1000px; }
+
+/* ---- Photo at the top ---- */
+/* Darkens the photo slightly so the white title stays readable. */
+.intro-header.big-img { position: relative; }
+.intro-header.big-img::after { content: ""; position: absolute; inset: 0; background: rgba(0, 0, 0, .22); }
+.intro-header .page-heading hr.small { max-width: 48px; margin: 10px auto; border-width: 1px; opacity: .8; }
+/* The space above and below the title sets the height of the photo and keeps
+   the title in the sky, above the buildings. */
+.intro-header.big-img .page-heading { padding: 36px 0 150px; }
+.intro-header .page-heading h1, .intro-header .page-heading .h1 { font-family: var(--bh-font-heading); font-size: 24px; font-weight: 600; margin-bottom: 0; }
+.intro-header .page-heading .page-subheading { font-size: 15px; line-height: 1.4; margin: 0; }
+/* Caption at the bottom right. The theme hides it by default. */
+.intro-header.big-img .img-desc { display: block; font-size: 12px; }
+@media (min-width: 768px) {
+  .intro-header.big-img .page-heading { padding: 48px 0 225px; }
+  .intro-header .page-heading h1, .intro-header .page-heading .h1 { font-size: 30px; }
+  .intro-header .page-heading .page-subheading { font-size: 16px; }
+}
+
+/* ---- Footer ---- */
+footer { font-size: 13px; padding: 20px 0; }
+footer .theme-by { margin-top: 4px; }

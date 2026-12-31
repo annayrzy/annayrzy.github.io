@@ -1,0 +1,74 @@
+# Site-wide settings. Change the name here once and it updates everywhere.
+baseURL: "https://example.com/"
+title: "Anna Yorozuya"
+locale: en-US
+theme: beautifulhugo
+enableRobotsTXT: true
+disableKinds: [taxonomy, term, rss]
+
+params:
+  # Line under your name on the home page
+  subtitle: "PhD Candidate, Yale University"
+  description: "Academic website of Anna Yorozuya"
+
+  # Photos at the top of every page. They fade from one to the next in random
+  # order. "desc" is the small caption at the bottom right. "position" picks
+  # which part of a tall photo shows: 0% is the top, 100% the bottom. Put new
+  # photos in static/images/photos/ and add them to this list.
+  bigimg:
+    - src: images/photos/warsaw-old-town.jpg
+      desc: "Rynek Starego Miasta, Warszawa"
+      position: center 62%
+    - src: images/photos/zamosc.jpg
+      desc: "Rynek Wielki, Zamość"
+      position: center 68%
+    - src: images/photos/wroclaw-market-square.jpg
+      desc: "Rynek, Wrocław"
+      position: center 60%
+    - src: images/photos/ceske-budejovice.jpg
+      desc: "Náměstí Přemysla Otakara II., České Budějovice"
+      position: center 60%
+    - src: images/photos/wroclaw-cathedral-island.jpg
+      desc: "Ostrów Tumski, Wrocław"
+      position: center 82%
+    - src: images/photos/warsaw-chopin-monument.jpg
+      desc: "Pomnik Fryderyka Chopina, Łazienki Królewskie, Warszawa"
+      position: center 66%
+  # Seconds between photos
+  bigimgInterval: 8
+
+  # If you want a portrait later, put a square photo in static/images/, give
+  # its name here and remove the #. It shows as a circle at the top.
+  # logo: "images/portrait.jpg"
+  favicon: "images/favicon.png"
+
+  # Link to your CV. Replace the file in Dropbox and the link keeps working. To
+  # show the PDF on the CV page instead, add it as static/files/cv.pdf and write
+  # cv: "files/cv.pdf" here.
+  cv: "https://www.dropbox.com/scl/fi/wtrnxeissul6j03ovs6lz/CV_website.pdf?rlkey=anuqxdp1daevxq3fu7t6ej7yg&dl=0"
+
+  # Icons in the footer. Remove the # and fill in the ones you want.
+  author:
+    # googlescholar: "your-scholar-id"
+    # orcid: "0000-0000-0000-0000"
+    # github: "username"
+    # linkedin: "in/username"
+
+  colorScheme: light
+  selfHosted: true
+  webFonts: false # the font is set in assets/css/custom.css
+  mathEngine: none
+  toc: false
+  rss: false
+  socialShare: false
+
+markup:
+  goldmark:
+    renderer:
+      unsafe: true
+
+menus:
+  main:
+    - { name: Home, url: "", weight: 10 }
+    - { name: CV, url: cv/, weight: 20 }
+    - { name: Research, url: research/, weight: 30 }

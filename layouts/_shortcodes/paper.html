@@ -1,0 +1,6 @@
+{{- $title := .Get "title" -}}
+<section class="paper">
+<h3>{{ with .Get "link" }}<a href="{{ . }}">{{ $title }}</a>{{ else }}{{ $title }}{{ end }}</h3>
+{{ with .Get "info" }}<p class="paper-info">({{ . | $.Page.RenderString }})</p>{{ end }}
+{{ with strings.TrimSpace .Inner }}<details><summary>Abstract</summary>{{ . | $.Page.RenderString (dict "display" "block") }}</details>{{ end }}
+</section>
