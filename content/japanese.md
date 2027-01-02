@@ -8,6 +8,7 @@ menus:
 
 <span style="font-size: 22px; font-weight: 600">萬屋　杏菜</span><br>
 （よろずや　あんな）<br>
+
 イェール大学政治学部　博士候補生
 
 専門：比較政治学、政治経済学、ヨーロッパ政治史、中東欧の政治
